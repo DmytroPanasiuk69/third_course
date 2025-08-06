@@ -1,12 +1,22 @@
 import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [CommonModule , RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
   protected readonly title = signal('practic1');
+
+
+  advantages: string[] = [
+    'Потужна підтримка TypeScript',
+    'Велика екосистема та спільнота',
+    'Підтримка модульності',
+    'Декларативні шаблони',
+    'Декларативні шаблони'
+  ]
 }

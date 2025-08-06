@@ -328,8 +328,12 @@
       </div>
     </div>
   </div>
+  <h2>Переваги Angular</h2>
+  <ul>
+    <li *ngFor="let advantage of advantages">{{ advantage }}</li>
+  </ul>
 </main>
-
+<p *ngIf="advantages.length > 4">Angular – потужний фреймворк</p>
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
