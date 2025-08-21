@@ -1,0 +1,9 @@
+<ul>
+  <li *ngFor="let event of events">
+    <span
+      [ngClass]="getLocationClass(event.location)"
+      [pastEvent]="event.date">
+      {{ event.eventName }} — {{ event.location }} — {{ event.date | date:'mediumDate' }}
+    </span>
+  </li>
+</ul>

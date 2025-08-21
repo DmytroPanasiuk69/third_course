@@ -1,12 +1,19 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
+import { Component } from '@angular/core';
+import { Event } from './models/event.model';
+import { List } from './list/list';
+import { Details } from './details/details';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [List, Details],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrls: ['./app.scss']
 })
 export class App {
-  protected readonly title = signal('practical-angular-directives-pipes-4');
+  events: Event[] = [
+    { eventName: 'Angular Meetup', location: 'Kyiv', date: new Date('2025-08-15') },
+    { eventName: 'React Conference', location: 'Lviv', date: new Date('2025-07-01') },
+    { eventName: 'Vue Workshop', location: 'Odessa', date: new Date('2025-09-10') },
+    { eventName: 'JS Bootcamp', location: 'Kyiv', date: new Date('2025-06-20') },
+  ];
 }
