@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
-
+import { RegistrationForm } from './registration-form/registration-form';
 @Component({
   selector: 'app-root',
-  imports: [],
+  standalone: true,
+  imports: [RegistrationForm],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrls: ['./app.scss']
 })
 export class App {
-  protected readonly title = signal('angular-forms-practical');
 }

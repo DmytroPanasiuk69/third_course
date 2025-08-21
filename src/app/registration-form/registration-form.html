@@ -1,0 +1,65 @@
+<h2>Registration Form</h2>
+<form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+
+  <div>
+    <label>First Name</label>
+    <input formControlName="firstName" />
+    <div *ngIf="f['firstName'].invalid && (f['firstName'].dirty || f['firstName'].touched)">
+      First name is required (2–50 characters).
+    </div>
+  </div>
+
+  <div>
+    <label>Last Name</label>
+    <input formControlName="lastName" />
+    <div *ngIf="f['lastName'].invalid && (f['lastName'].dirty || f['lastName'].touched)">
+      Last name is required (2–50 characters).
+    </div>
+
+  </div>
+
+  <div>
+    <label>Email</label>
+    <input formControlName="email" type="email" />
+    <div *ngIf="f['email'].invalid && (f['email'].dirty || f['email'].touched)">
+      Enter a valid email.
+    </div>
+  </div>
+
+  <div>
+    <label>Password</label>
+    <input formControlName="password" type="password" />
+    <div *ngIf="f['password'].errors?.['required'] && (f['password'].dirty || f['password'].touched)">
+      Password is required.
+    </div>
+    <div *ngIf="f['password'].errors?.['minlength'] && (f['password'].dirty || f['password'].touched)">
+      Password must be at least 8 characters.
+    </div>
+    <div *ngIf="f['password'].errors?.['passwordComplexity'] && (f['password'].dirty || f['password'].touched)">
+      Password must contain letters and numbers.
+    </div>
+  </div>
+
+  <div>
+    <label>Confirm Password</label>
+    <input formControlName="confirmPassword" type="password" />
+    <div *ngIf="registrationForm.hasError('passwordsMismatch') && f['confirmPassword'].touched">
+      Passwords do not match.
+    </div>
+  </div>
+
+  <div>
+    <label>Birth Date</label>
+    <input formControlName="birthDate" type="date" />
+    <div *ngIf="f['birthDate'].errors?.['required'] && (f['birthDate'].dirty || f['birthDate'].touched)">
+      Birth date is required.
+    </div>
+    <div *ngIf="f['birthDate'].errors?.['minAge'] && (f['birthDate'].dirty || f['birthDate'].touched)">
+      You must be at least 14 years old.
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="registrationForm.invalid">
+    Register
+  </button>
+</form>
